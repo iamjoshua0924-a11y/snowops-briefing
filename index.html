@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>깡총총의 제설작전 · 서버 설명회</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#05080c;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;opacity:0;visibility:hidden;transition:opacity .35s}
+#stage>section.on{opacity:1;visibility:visible}
+section p{margin:0}
+section { padding: 128px 128px 160px; font-family: 'IBM Plex Sans KR', Arial, sans-serif; display: flex; flex-direction: column; }
+.light { background: #EEF2F6; color: #14202F; }
+.dark { background: #0F1A2A; color: #E9EFF6; }
+.amber { background: #F2B13A; color: #14202F; justify-content: center; }
+.eyebrow { font-size: 24px; line-height: 1.3; letter-spacing: 0.12em; font-weight: 600; color: #8A5A0B; margin: 0 0 14px; }
+.dark .eyebrow { color: #F2B13A; }
+.amber .eyebrow { color: #14202F; }
+h1 { font-family: 'Black Han Sans', 'IBM Plex Sans KR', Arial, sans-serif; font-weight: 400; font-size: 132px; line-height: 1.08; margin: 0 0 40px; }
+h2 { font-family: 'Black Han Sans', 'IBM Plex Sans KR', Arial, sans-serif; font-weight: 400; font-size: 56px; line-height: 1.15; margin: 0 0 40px; }
+h3 { font-size: 32px; line-height: 1.3; font-weight: 600; margin: 0; }
+.lead { font-size: 32px; line-height: 1.5; color: #3E4E63; margin: 0; }
+.dark .lead { color: #B4C4D6; }
+.amber .lead { color: #14202F; }
+.tail { margin-top: 36px; }
+.row { display: flex; flex-direction: row; gap: 56px; align-items: flex-start; }
+.three { gap: 55px; }
+.four { gap: 56px; }
+.two { gap: 68px; }
+.col { display: flex; flex-direction: column; gap: 28px; }
+.fig { display: flex; flex-direction: column; gap: 14px; }
+.fig img { border: 3px solid #14202F; background: #0F1A2A; }
+.dark .fig img { border-color: #45566D; }
+.cap { font-size: 24px; line-height: 1.45; color: #3E4E63; margin: 0; }
+.cap b { color: #14202F; font-weight: 600; }
+.dark .cap { color: #9FB1C6; }
+.fl { position: absolute; left: 128px; bottom: 64px; width: 900px; margin: 0; font-size: 24px; line-height: 1.2; color: #5F6F84; }
+.fr { position: absolute; right: 128px; bottom: 64px; width: 160px; margin: 0; font-size: 24px; line-height: 1.2; color: #5F6F84; text-align: right; font-weight: 600; }
+.dark .fl, .dark .fr { color: #8497AD; }
+.cover { justify-content: center; }
+.art { position: absolute; right: 128px; top: 218px; border: 3px solid #45566D; }
+.facts { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.fact { display: flex; flex-direction: row; gap: 24px; align-items: baseline; border-top: 2px solid #14202F; padding-top: 10px; }
+.num { font-family: 'Black Han Sans', 'IBM Plex Sans KR', Arial, sans-serif; font-size: 76px; line-height: 1; color: #8A5A0B; margin: 0; width: 120px; }
+.factl { font-size: 32px; line-height: 1.3; margin: 0; }
+table { border-collapse: collapse; width: 100%; }
+th { text-align: left; font-weight: 600; border-bottom: 3px solid #14202F; padding: 12px 16px; }
+td { border-bottom: 1px solid #B4C0CD; padding: 12px 16px; }
+.agenda { font-size: 32px; line-height: 1.4; }
+.agenda th { font-size: 24px; letter-spacing: 0.08em; color: #5F6F84; }
+.agenda td { padding: 22px 16px; }
+.an { font-family: 'Black Han Sans', 'IBM Plex Sans KR', Arial, sans-serif; color: #8A5A0B; }
+.at { font-weight: 600; }
+.mini { font-size: 28px; line-height: 1.35; }
+.price { font-size: 24px; line-height: 1.3; margin-top: 32px; margin-bottom: 18px; }
+.price th, .price td { padding: 10px 10px; }
+.th3 { margin-bottom: 4px; }
+.step { display: flex; flex-direction: row; gap: 20px; align-items: flex-start; border-top: 2px solid #14202F; padding-top: 14px; }
+.sn { font-family: 'Black Han Sans', 'IBM Plex Sans KR', Arial, sans-serif; font-size: 44px; line-height: 1; color: #8A5A0B; margin: 0; width: 44px; }
+.st { font-size: 28px; line-height: 1.45; margin: 0; width: 480px; }
+.rule { display: flex; flex-direction: column; gap: 6px; border-top: 2px solid #14202F; padding-top: 12px; }
+.rt { font-size: 26px; line-height: 1.45; color: #3E4E63; margin: 0; }
+.route { display: flex; flex-direction: row; align-items: center; gap: 18px; }
+.zone { width: 226px; border: 3px solid #14202F; background: #F8FAFC; padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 2px; }
+.zn { font-family: 'Black Han Sans', 'IBM Plex Sans KR', Arial, sans-serif; font-size: 32px; line-height: 1.1; color: #8A5A0B; margin: 0; }
+.zt { font-size: 32px; line-height: 1.3; font-weight: 600; margin: 0; }
+.arrow { font-size: 32px; line-height: 1; color: #5F6F84; margin: 0; }
+.grid2 { display: grid; grid-template-columns: 470px 470px; column-gap: 44px; row-gap: 20px; width: 984px; }
+.endh { font-size: 120px; margin-bottom: 48px; }
+.endl { font-size: 32px; }
+
+#hud{position:fixed;right:14px;bottom:10px;font:13px system-ui,sans-serif;color:#9fb1c6;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:12px;opacity:0;transition:opacity .4s;pointer-events:none}
+#hud.show{opacity:1}
+#help{position:fixed;left:14px;bottom:10px;font:12px system-ui,sans-serif;color:#7c8ca0;opacity:.0;transition:opacity .4s}
+#help.show{opacity:.85}
+</style></head><body>
+<div id="stage">
+<section id="cover" class="dark cover" data-transition="fade">
+<img data-src="media/title.jpg" alt="깡총총의 제설작전 대표 그림" class="art" style="width:800px;height:643px;object-fit:cover">
+<p class="eyebrow">SOOP 스트리머 서버 설명회</p>
+<h1>깡총총의<br>제설작전</h1>
+<p class="lead" style="width:720px">눈은 계속 옵니다. 여섯 구역을 차례로 치워 부대를 되찾는 협동 서버를 소개합니다.</p>
+</section>
+
+<section id="intro" class="light" data-transition="fade">
+<p class="eyebrow">서버 소개</p>
+<h2>서버 한눈에 보기</h2>
+<div class="row">
+<div class="fig" style="width:966px"><img data-src="media/m00.gif" alt="눈 덮인 부대 위를 날아가며 본 전경" style="width:960px;height:540px;object-fit:cover"><p class="cap">위병소 상공에서 본 부대. 흰 부분이 치워야 할 눈, 노란 바닥이 적치장입니다.</p></div>
+<div class="col" style="width:620px">
+<p class="lead">군부대에 쌓인 눈을 스트리머들이 함께 치우는 마인크래프트 서버입니다. 위병소에서 본청까지 여섯 구역을 순서대로 확보하면 작전이 끝납니다.</p>
+<div class="facts">
+<div class="fact"><p class="num">6</p><p class="factl">구역을 차례로 확보</p></div>
+<div class="fact"><p class="num">4</p><p class="factl">가지 제설 도구</p></div>
+<div class="fact"><p class="num">12</p><p class="factl">종의 별풍선 효과</p></div>
+</div>
+</div>
+</div>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">02</p>
+</section>
+
+<section id="agenda" class="light" data-transition="fade">
+<p class="eyebrow">안내 순서</p>
+<h2>오늘 안내해 드릴 내용</h2>
+<table class="agenda">
+<tr><th style="width:140px">순서</th><th style="width:460px">주제</th><th>내용</th></tr>
+<tr><td class="an">01</td><td class="at">접속과 전입</td><td>설치기 사용법, 전입 신고, 작전 개시</td></tr>
+<tr><td class="an">02</td><td class="at">기본 플레이</td><td>구역과 진행 순서, 화면 보는 법, 제설 도구, 추위와 휴식처</td></tr>
+<tr><td class="an">03</td><td class="at">보급과 강화</td><td>PX와 보급품, 도구 강화, 방한용품, 눈덩이</td></tr>
+<tr><td class="an">04</td><td class="at">별풍선 후원 효과</td><td>가격표, 지원 효과와 방해 효과, 보스, 휴식처 예약 발동</td></tr>
+<tr><td class="an">05</td><td class="at">계급 · 칭호 · 작전 완료</td><td>후원 순위 계급, 칭호, 작전 완료 연출과 포상휴가증</td></tr>
+</table>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">03</p>
+</section>
+
+<section id="install" class="light" data-transition="fade">
+<p class="eyebrow">01 · 접속과 전입</p>
+<h2>설치기로 준비하기</h2>
+<div class="row">
+<div class="fig" style="width:526px"><img data-src="media/inst_a.jpg" alt="설치기 첫 화면: 설치 전 확인과 설치 버튼" style="width:520px;height:422px;object-fit:contain"><p class="cap">설치 전 확인과 설치 버튼</p></div>
+<div class="fig" style="width:396px"><img data-src="media/inst_b.jpg" alt="설치를 마친 화면: 설치 기록과 접속 방법" style="width:390px;height:590px;object-fit:contain"><p class="cap">설치가 끝나면 접속 방법이 나옵니다</p></div>
+<div class="col" style="width:560px">
+<div class="step"><p class="sn">1</p><p class="st">마인크래프트 런처를 완전히 끈 뒤 <b>설치기(Windows용)</b>를 실행합니다.</p></div>
+<div class="step"><p class="sn">2</p><p class="st">게임 메모리를 고르고 <b>설치하기</b>를 누릅니다. 모드·리소스팩·셰이더·서버 주소가 한 번에 들어갑니다.</p></div>
+<div class="step"><p class="sn">3</p><p class="st"><b>일반 마인크래프트 런처를 실행</b>해 ‘제설작전’ 프로필로 플레이합니다.</p></div>
+<div class="step"><p class="sn">4</p><p class="st">멀티플레이 목록의 <b>제설작전서버</b>로 접속합니다.</p></div>
+<p class="cap">이모트 퀵슬롯(충성·차렷·열중쉬어·엎드려뻗쳐)과 화면 설정도 함께 맞춰집니다.</p>
+</div>
+</div>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">04</p>
+</section>
+
+<section id="enlist" class="light" data-transition="fade">
+<p class="eyebrow">01 · 접속과 전입</p>
+<h2>전입 신고</h2>
+<div class="row three">
+<div class="fig" style="width:518px"><img data-src="media/m03.jpg" alt="전입 대기실과 당직병" style="width:512px;height:288px;object-fit:cover"><p class="cap"><b>1</b> 처음 접속하면 전입 대기실입니다. 앞의 당직병을 우클릭합니다.</p></div>
+<div class="fig" style="width:518px"><img data-src="media/m02.jpg" alt="닉네임과 SOOP 아이디 입력창" style="width:512px;height:288px;object-fit:cover"><p class="cap"><b>2</b> 방송 닉네임과 SOOP 아이디(방송국 주소의 영문 아이디)를 적습니다.</p></div>
+<div class="fig" style="width:518px"><img data-src="media/m04.jpg" alt="전입 신고서 화면" style="width:512px;height:288px;object-fit:cover"><p class="cap"><b>3</b> 전입 신고서에서 입소를 누르면 위병소 정문 앞으로 이동합니다.</p></div>
+</div>
+<p class="lead tail">SOOP 아이디가 정확해야 별풍선 효과가 본인에게 적용됩니다. 닉네임은 채팅·상황판·접속자 목록에 표시됩니다.</p>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">05</p>
+</section>
+
+<section id="start" class="light" data-transition="fade">
+<p class="eyebrow">01 · 접속과 전입</p>
+<h2>작전 개시</h2>
+<div class="row">
+<div class="fig" style="width:1030px"><img data-src="media/v2_gate.gif" alt="작전 개시와 함께 위병소 정문이 열리는 장면" style="width:1024px;height:576px;object-fit:cover"><p class="cap">정문이 열리는 장면(아래 자막) → 제자리로 돌아오면 ‘작전 개시’ 알림</p></div>
+<div class="col" style="width:560px">
+<p class="lead">운영진이 작전을 개시하면 위병소 정문이 열립니다. 그 전에는 정문 앞에서 대기합니다.</p>
+<p class="lead">첫 작전구역은 위병소입니다. 정문이 열리면 안으로 들어가 눈을 치우기 시작합니다.</p>
+</div>
+</div>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">06</p>
+</section>
+
+<section id="zones" class="light" data-transition="fade">
+<p class="eyebrow">02 · 기본 플레이</p>
+<h2>여섯 구역과 진행 순서</h2>
+<div class="route">
+<div class="zone"><p class="zn">1</p><p class="zt">위병소</p></div><p class="arrow">→</p>
+<div class="zone"><p class="zn">2</p><p class="zt">탄약고</p></div><p class="arrow">→</p>
+<div class="zone"><p class="zn">3</p><p class="zt">수송부</p></div><p class="arrow">→</p>
+<div class="zone"><p class="zn">4</p><p class="zt">사격장</p></div><p class="arrow">→</p>
+<div class="zone"><p class="zn">5</p><p class="zt">연병장</p></div><p class="arrow">→</p>
+<div class="zone"><p class="zn">6</p><p class="zt">본청</p></div>
+</div>
+<div class="row" style="margin-top:48px">
+<div class="col" style="width:960px">
+<div class="rule"><h3>제설률 80%</h3><p class="rt">구역마다 눈의 80%를 치우는 것이 목표입니다. 눈은 계속 내리므로 손을 놓으면 제설률이 다시 내려갑니다.</p></div>
+<div class="rule"><h3>확보</h3><p class="rt">목표를 채우면 구역이 확보되고, 남은 눈이 녹으며 다음 구역이 열립니다.</p></div>
+<div class="rule"><h3>유지</h3><p class="rt">확보한 구역도 눈이 다시 많이 쌓이면 위기 경보가 뜹니다. 방치하면 확보가 취소될 수 있습니다.</p></div>
+</div>
+<div class="fig" style="width:630px"><img data-src="media/m56.jpg" alt="눈을 모두 치운 연병장 전경" style="width:624px;height:351px;object-fit:cover"><p class="cap">눈을 모두 치운 뒤의 연병장</p></div>
+</div>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">07</p>
+</section>
+
+<section id="hud" class="light" data-transition="fade">
+<p class="eyebrow">02 · 기본 플레이</p>
+<h2>화면 보는 법</h2>
+<div class="row">
+<div class="fig" style="width:1030px"><img data-src="media/m14.jpg" alt="게임 화면: 위쪽 상황판, 오른쪽 구역 현황, 왼손 작전지도" style="width:1024px;height:576px;object-fit:cover"><p class="cap">/hud 명령으로 상황판 크기를 바꾸거나 끌 수 있습니다.</p></div>
+<div class="col" style="width:560px">
+<div class="rule"><h3>위쪽 상황판</h3><p class="rt">계급·닉네임·가진 눈덩이, PX코인과 누적 제설량, 지금 구역의 제설률과 목표, 확보 게이지, 추위가 한 판에 나옵니다.</p></div>
+<div class="rule"><h3>오른쪽 구역 현황</h3><p class="rt">여섯 구역의 확보 여부를 보여 줍니다.</p></div>
+<div class="rule"><h3>왼손 작전지도</h3><p class="rt">내 위치는 초록 화살표로 표시됩니다.</p></div>
+<div class="rule"><h3>상황판 아래 띠</h3><p class="rt">제설차량·송풍기·간식 효과의 남은 시간이 막대와 함께 나옵니다.</p></div>
+</div>
+</div>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">08</p>
+</section>
+
+<section id="alerts" class="light" data-transition="fade">
+<p class="eyebrow">02 · 기본 플레이</p>
+<h2>화면 가운데 알림</h2>
+<div class="row two">
+<div class="fig" style="width:798px"><img data-src="media/v2_notice.png" alt="화면 가운데 공지 알림판" style="width:792px;height:446px;object-fit:cover"><p class="cap"><b>공지</b> 운영진 공지는 알림판과 채팅에 함께 나옵니다.</p></div>
+<div class="fig" style="width:798px"><img data-src="media/v2_weather.png" alt="기상 변화 알림판" style="width:792px;height:446px;object-fit:cover"><p class="cap"><b>기상 변화</b> 눈이 강해지면 빨간 알림판으로 알려 줍니다.</p></div>
+</div>
+<p class="lead tail">작전 개시, 구역 확보, 위기경보, 진급·강등, 동상, 공지 같은 소식은 화면 가운데 알림판으로 뜹니다. 색과 아이콘으로 종류를 구분합니다.</p>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">09</p>
+</section>
+
+<section id="tools" class="light" data-transition="fade">
+<p class="eyebrow">02 · 기본 플레이</p>
+<h2>제설 도구 네 가지</h2>
+<div class="row four">
+<div class="fig" style="width:366px"><img data-src="media/m13.jpg" alt="쓰레받기를 든 모습" style="width:360px;height:369px;object-fit:cover"><p class="cap"><b>쓰레받기</b><br>눈 쌓인 칸을 조금씩 퍼냅니다.</p></div>
+<div class="fig" style="width:366px"><img data-src="media/m10.jpg" alt="P삽을 든 모습" style="width:360px;height:369px;object-fit:cover"><p class="cap"><b>P삽</b><br>눈을 퍼서 앞으로 던집니다.</p></div>
+<div class="fig" style="width:366px"><img data-src="media/m12.jpg" alt="도로비를 든 모습" style="width:360px;height:369px;object-fit:cover"><p class="cap"><b>도로비</b><br>앞쪽 눈을 넓게 쓸어 냅니다.</p></div>
+<div class="fig" style="width:366px"><img data-src="media/m11.jpg" alt="넉가래를 든 모습" style="width:360px;height:369px;object-fit:cover"><p class="cap"><b>넉가래</b><br>걸으면서 앞의 눈을 밀고 갑니다.</p></div>
+</div>
+<p class="lead tail">모든 도구는 우클릭으로 씁니다. 쓰레받기로 시작하고, 다음 도구는 눈덩이를 모아 강화로 얻습니다.</p>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">10</p>
+</section>
+
+<section id="tools-hand" class="light" data-transition="fade">
+<p class="eyebrow">02 · 기본 플레이</p>
+<h2>도구 사용 — 쓰레받기와 P삽</h2>
+<div class="row two">
+<div class="fig" style="width:798px"><img data-src="media/m09.gif" alt="쓰레받기로 눈을 퍼내는 장면" style="width:792px;height:446px;object-fit:cover"><p class="cap"><b>쓰레받기</b> 바라보는 칸을 우클릭해 한 칸씩 퍼냅니다. 누르고 있으면 계속 퍼냅니다.</p></div>
+<div class="fig" style="width:798px"><img data-src="media/m06.gif" alt="P삽으로 눈을 퍼서 던지는 장면" style="width:792px;height:446px;object-fit:cover"><p class="cap"><b>P삽</b> 눈을 떠서 앞으로 던집니다. 던진 눈의 절반은 사라지고 나머지는 앞에 쌓입니다.</p></div>
+</div>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">11</p>
+</section>
+
+<section id="tools-push" class="light" data-transition="fade">
+<p class="eyebrow">02 · 기본 플레이</p>
+<h2>도구 사용 — 도로비와 넉가래</h2>
+<div class="row two">
+<div class="fig" style="width:798px"><img data-src="media/m08.gif" alt="도로비로 눈을 쓸어 내는 장면" style="width:792px;height:446px;object-fit:cover"><p class="cap"><b>도로비</b> 우클릭을 누른 채 걸으면 앞쪽을 부채꼴로 쓸어 냅니다.</p></div>
+<div class="fig" style="width:798px"><img data-src="media/m07.gif" alt="넉가래로 눈을 밀고 가는 장면" style="width:792px;height:446px;object-fit:cover"><p class="cap"><b>넉가래</b> 우클릭을 누른 채 걸으면 앞의 눈을 밀고 갑니다. 웅크리면 날을 듭니다.</p></div>
+</div>
+<p class="lead tail">밀거나 쓴 눈은 노란 바닥의 적치장으로 넣으면 사라집니다. 넉가래는 눈을 많이 밀수록 걸음이 느려집니다.</p>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">12</p>
+</section>
+
+<section id="secure" class="dark" data-transition="fade">
+<p class="eyebrow">02 · 기본 플레이</p>
+<h2>구역 확보와 초거대 눈메테오</h2>
+<div class="row">
+<div class="fig" style="width:1110px"><video data-src="media/v2_secure.mp4" poster="media/v2_secure_still.jpg" muted loop playsinline preload="none" aria-label="위병소를 확보한 직후 초거대 눈메테오가 떨어지는 영상" style="width:1104px;height:621px;object-fit:cover"></video><p class="cap">영상 · 위병소 확보 → 초거대 눈메테오 낙하(약 30초)</p></div>
+<div class="col" style="width:480px">
+<p class="lead">제설률 80%를 채우면 구역이 확보되고 다음 구역이 열립니다.</p>
+<p class="lead">첫 구역을 확보하면 초거대 눈메테오가 떨어져, 아직 확보하지 못한 구역 전체가 눈에 덮입니다.</p>
+<p class="lead">별풍선 3,000개 후원에도 같은 메테오가 떨어집니다. 떨어지는 동안에는 화면을 가리지 않도록 아래 자막만 나옵니다.</p>
+</div>
+</div>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">13</p>
+</section>
+
+<section id="cold" class="light" data-transition="fade">
+<p class="eyebrow">02 · 기본 플레이</p>
+<h2>추위와 휴식처</h2>
+<div class="row">
+<div class="fig" style="width:1030px"><img data-src="media/v2_cold.gif" alt="추위가 100이 되어 동상에 걸린 뒤 휴식처에 들어가 회복하는 장면" style="width:1024px;height:576px;object-fit:cover"><p class="cap">추위 100 → 동상 → 휴식처에 들어가 회복</p></div>
+<div class="col" style="width:560px">
+<div class="rule"><h3>추위</h3><p class="rt">야외 작전구역에서는 추위 수치가 오릅니다. 눈이 강할수록 빨리 오릅니다.</p></div>
+<div class="rule"><h3>동상</h3><p class="rt">추위가 100이 되면 동상에 걸려 도구를 쓸 수 없습니다. 휴식처에서 30 아래로 내려야 풀립니다.</p></div>
+<div class="rule"><h3>휴식처</h3><p class="rt">구역마다 하나씩 있습니다. 들어가 있으면 추위가 내려가고, PX와 강화를 이용할 수 있습니다.</p></div>
+<div class="rule"><h3>방한</h3><p class="rt">귀도리·깔깔이·군용핫팩·육개장총총면이 추위를 덜어 줍니다.</p></div>
+</div>
+</div>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">14</p>
+</section>
+
+<section id="menu" class="light" data-transition="fade">
+<p class="eyebrow">02 · 기본 플레이</p>
+<h2>개인 메뉴와 휴식처 이동</h2>
+<div class="row two">
+<div class="fig" style="width:798px"><img data-src="media/m21.jpg" alt="Shift+F로 연 개인 메뉴" style="width:792px;height:446px;object-fit:cover"><p class="cap"><b>Shift + F</b> 개인 메뉴가 열립니다. 모닥불 단추가 ‘휴식처로 이동’입니다.</p></div>
+<div class="fig" style="width:798px"><img data-src="media/v2_menu.gif" alt="휴식처로 이동하는 장면" style="width:792px;height:446px;object-fit:cover"><p class="cap"><b>휴식처로 이동</b> 지금 서 있는 구역의 휴식처 안으로 옮겨 줍니다.</p></div>
+</div>
+<p class="lead tail">구역이 넓어 휴식처가 멀 때 씁니다. 한 번 쓰면 20초 뒤에 다시 쓸 수 있습니다.</p>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">15</p>
+</section>
+
+<section id="boards" class="light" data-transition="fade">
+<p class="eyebrow">02 · 기본 플레이</p>
+<h2>휴식처 상황판</h2>
+<div class="row">
+<div class="fig" style="width:1030px"><img data-src="media/v2_boards.png" alt="휴식처 벽의 제설량 순위판과 오늘의 큰손 판" style="width:1024px;height:576px;object-fit:cover"><p class="cap">휴식처 안쪽 벽: 왼쪽 제설량 순위, 오른쪽 오늘의 큰손</p></div>
+<div class="col" style="width:560px">
+<div class="rule"><h3>제설량 순위</h3><p class="rt">접속 중인 병사의 누적 제설량 상위 8명을 계급장과 함께 보여 줍니다.</p></div>
+<div class="rule"><h3>오늘의 큰손</h3><p class="rt">이번 작전에서 별풍선을 가장 많이 보낸 세 사람입니다.</p></div>
+<div class="rule"><h3>보스 기록</h3><p class="rt">보스 격파·폭발 횟수와 가장 오래 버틴 보스를 기록합니다.</p></div>
+<p class="cap">모든 휴식처 안쪽 벽에 걸려 있고 5초마다 새로 고칩니다.</p>
+</div>
+</div>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">16</p>
+</section>
+
+<section id="px" class="light" data-transition="fade">
+<p class="eyebrow">03 · 보급과 강화</p>
+<h2>PX와 보급품</h2>
+<div class="row three">
+<div class="fig" style="width:518px"><img data-src="media/m24.jpg" alt="휴식처 안의 PX병" style="width:512px;height:288px;object-fit:cover"><p class="cap"><b>PX병</b> 휴식처 안에 있습니다. 우클릭하면 충성마트가 열립니다.</p></div>
+<div class="fig" style="width:518px"><img data-src="media/m23.jpg" alt="PX 충성마트 화면" style="width:512px;height:288px;object-fit:cover"><p class="cap"><b>충성마트</b> 눈을 치우면 떨어지는 PX코인으로 삽니다.</p></div>
+<div class="fig" style="width:518px"><img data-src="media/m26.gif" alt="보급상자를 여는 장면" style="width:512px;height:288px;object-fit:cover"><p class="cap"><b>보급상자</b> 우클릭으로 열면 보급품이 무작위로 나옵니다.</p></div>
+</div>
+<table class="price">
+<tr><th>총코파이</th><th>깡건건빵</th><th>보급상자</th><th>귀도리</th><th>깔깔이</th><th>깡화춘</th><th>육개장총총면</th><th>쪽갈비만두</th><th>눈덩이 32개</th></tr>
+<tr><td>3코인</td><td>2코인</td><td>8코인</td><td>12코인</td><td>20코인</td><td>10코인</td><td>8코인</td><td>10코인</td><td>4코인</td></tr>
+</table>
+<p class="cap">깡화춘은 도구 속도, 육개장총총면은 추위, 쪽갈비만두는 보스 피해에 5분 동안 도움이 됩니다. 휴식처에서는 10분마다 깡건건빵 배식이 나옵니다.</p>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">17</p>
+</section>
+
+<section id="forge" class="light" data-transition="fade">
+<p class="eyebrow">03 · 보급과 강화</p>
+<h2>도구 강화</h2>
+<div class="row">
+<div class="fig" style="width:1030px"><img data-src="media/m27.gif" alt="행정보급관 강화 화면에서 강화에 성공하는 장면" style="width:1024px;height:576px;object-fit:cover"><p class="cap">도구와 눈덩이를 올리고 ‘강화하기’ → 성공 연출</p></div>
+<div class="col" style="width:560px">
+<p class="lead">휴식처의 행정보급관에게 눈덩이를 가져가면 다음 도구로 강화할 수 있습니다.</p>
+<table class="mini">
+<tr><th>강화</th><th>눈덩이</th><th>확률</th></tr>
+<tr><td>쓰레받기 → P삽</td><td>100개</td><td>50%</td></tr>
+<tr><td>P삽 → 도로비</td><td>250개</td><td>35%</td></tr>
+<tr><td>도로비 → 넉가래</td><td>500개</td><td>20%</td></tr>
+</table>
+<p class="cap">실패하면 다음 확률이 오릅니다. 성공하면 채팅창에 “○○님이 P삽 강화에 성공했습니다!”가 전체 공지됩니다. 도구는 계급과 상관없이 얻고 씁니다.</p>
+</div>
+</div>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">18</p>
+</section>
+
+<section id="star" class="light" data-transition="fade">
+<p class="eyebrow">03 · 보급과 강화</p>
+<h2>별 강화와 방한용품</h2>
+<div class="row two">
+<div class="fig" style="width:798px"><img data-src="media/m28.gif" alt="강화 부품으로 별 강화를 시도해 실패한 뒤 성공하는 장면" style="width:792px;height:446px;object-fit:cover"><p class="cap"><b>별 강화</b> 보급상자 등에서 얻는 강화 부품으로 같은 도구를 ★(40%), ★★(20%)까지 올립니다. 실패해도 도구는 그대로입니다.</p></div>
+<div class="fig" style="width:798px"><img data-src="media/m25.jpg" alt="귀도리와 깔깔이를 입은 모습" style="width:792px;height:446px;object-fit:contain"><p class="cap"><b>방한용품</b> 귀도리와 깔깔이는 PX에서 한 번 사면 바로 입혀지고, 눈덩이(100·200·300개)로 +3까지 강화합니다.</p></div>
+</div>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">19</p>
+</section>
+
+<section id="snowball" class="light" data-transition="fade">
+<p class="eyebrow">03 · 보급과 강화</p>
+<h2>눈덩이</h2>
+<div class="row">
+<div class="fig" style="width:1030px"><img data-src="media/m31.gif" alt="눈덩이를 다섯 번 맞혀 상대가 얼음에 갇히는 장면" style="width:1024px;height:576px;object-fit:cover"><p class="cap">눈덩이 다섯 번 → 얼음</p></div>
+<div class="col" style="width:560px">
+<div class="rule"><h3>얻는 법</h3><p class="rt">눈을 치우면 가끔 떨어집니다. PX에서 코인으로 살 수도 있습니다.</p></div>
+<div class="rule"><h3>쓰는 곳</h3><p class="rt">도구와 방한용품 강화의 재료입니다. 상황판에 가진 개수가 표시됩니다.</p></div>
+<div class="rule"><h3>던지기</h3><p class="rt">다른 사람에게 던질 수 있습니다. 다섯 번 맞으면 잠시 얼음에 갇힙니다.</p></div>
+<div class="rule"><h3>참고</h3><p class="rt">플레이어끼리 좌클릭 공격은 되지 않습니다.</p></div>
+</div>
+</div>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">20</p>
+</section>
+
+<section id="table" class="light" data-transition="fade">
+<p class="eyebrow">04 · 별풍선 후원 효과</p>
+<h2>별풍선 효과 가격표</h2>
+<div class="row">
+<div class="col" style="width:720px">
+<h3 class="th3">지원 효과</h3>
+<table class="mini">
+<tr><th style="width:170px">별풍선</th><th>효과</th></tr>
+<tr><td>10개</td><td>총코파이 — 허기를 채우는 간식</td></tr>
+<tr><td>111개</td><td>보급상자 1개</td></tr>
+<tr><td>150개</td><td>송풍기 30초</td></tr>
+<tr><td>300개</td><td>제설차량 30초</td></tr>
+</table>
+<p class="cap" style="margin-top:28px">효과는 후원받은 스트리머에게 적용됩니다. 동작그만과 초거대 눈메테오는 서버 전체에 영향을 줍니다. 후원 누계 3,000개마다 기상(강설·추위)이 바뀝니다.</p>
+</div>
+<div class="col" style="width:888px">
+<h3 class="th3">방해 효과</h3>
+<table class="mini">
+<tr><th style="width:170px">별풍선</th><th>효과</th></tr>
+<tr><td>33개</td><td>눈폭탄 — 발밑에 눈이 터집니다</td></tr>
+<tr><td>44개</td><td>개인 눈구름 90초</td></tr>
+<tr><td>100개</td><td>미니 눈사람 3마리</td></tr>
+<tr><td>200개</td><td>눈메테오 5발</td></tr>
+<tr><td>500개</td><td>눈사태</td></tr>
+<tr><td>666개</td><td>보스 소환</td></tr>
+<tr><td>1,000개</td><td>동작그만 — 본인을 뺀 전원이 얼어붙습니다</td></tr>
+<tr><td>3,000개</td><td>초거대 눈메테오</td></tr>
+</table>
+</div>
+</div>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">21</p>
+</section>
+
+<section id="support" class="light" data-transition="fade">
+<p class="eyebrow">04 · 별풍선 후원 효과</p>
+<h2>지원 효과</h2>
+<div class="row">
+<div class="grid2">
+<div class="fig" style="width:470px"><img data-src="media/m41.gif" alt="총코파이 후원 알림" style="width:464px;height:261px;object-fit:cover"><p class="cap"><b>10개</b> 총코파이</p></div>
+<div class="fig" style="width:470px"><img data-src="media/m38.gif" alt="보급상자 후원 알림" style="width:464px;height:261px;object-fit:cover"><p class="cap"><b>111개</b> 보급상자</p></div>
+<div class="fig" style="width:470px"><img data-src="media/v2_blower.gif" alt="송풍기로 눈을 날리는 장면" style="width:464px;height:261px;object-fit:cover"><p class="cap"><b>150개</b> 송풍기</p></div>
+<div class="fig" style="width:470px"><img data-src="media/v2_truck.gif" alt="제설차량으로 눈을 밀고 가는 장면" style="width:464px;height:261px;object-fit:cover"><p class="cap"><b>300개</b> 제설차량</p></div>
+</div>
+<div class="col" style="width:560px">
+<p class="lead">지원 효과는 후원받은 사람의 제설을 돕습니다.</p>
+<p class="lead">송풍기와 제설차량은 30초 동안 쓸 수 있고, 남은 시간이 상황판 아래 띠에 표시됩니다.</p>
+<p class="lead">송풍기는 손에 들고 우클릭을 누르고 있으면 되고, 제설차량은 걷기만 해도 넓게 밀고 갑니다.</p>
+</div>
+</div>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">22</p>
+</section>
+
+<section id="hazard1" class="light" data-transition="fade">
+<p class="eyebrow">04 · 별풍선 후원 효과</p>
+<h2>방해 효과 — 눈폭탄 · 눈구름 · 미니 눈사람</h2>
+<div class="row three">
+<div class="fig" style="width:518px"><img data-src="media/m35.gif" alt="눈폭탄이 터지는 장면" style="width:512px;height:288px;object-fit:cover"><p class="cap"><b>33개 · 눈폭탄</b> 발밑에서 눈이 터져 주변에 쌓입니다.</p></div>
+<div class="fig" style="width:518px"><img data-src="media/m32.gif" alt="개인 눈구름이 따라다니는 장면" style="width:512px;height:288px;object-fit:cover"><p class="cap"><b>44개 · 개인 눈구름</b> 90초 동안 머리 위를 따라다니며 눈을 뿌립니다.</p></div>
+<div class="fig" style="width:518px"><img data-src="media/m37.gif" alt="미니 눈사람 세 마리가 나타난 장면" style="width:512px;height:288px;object-fit:cover"><p class="cap"><b>100개 · 미니 눈사람</b> 세 마리가 따라다니며 눈길을 만듭니다. 때려서 잡습니다.</p></div>
+</div>
+<p class="lead tail">방해 효과는 후원받은 사람 주변에 눈을 다시 쌓습니다. 치운 만큼 다시 치워야 합니다.</p>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">23</p>
+</section>
+
+<section id="hazard2" class="light" data-transition="fade">
+<p class="eyebrow">04 · 별풍선 후원 효과</p>
+<h2>방해 효과 — 눈메테오 · 눈사태 · 동작그만</h2>
+<div class="row three">
+<div class="fig" style="width:518px"><img data-src="media/m33.gif" alt="눈메테오가 떨어지는 장면" style="width:512px;height:288px;object-fit:cover"><p class="cap"><b>200개 · 눈메테오</b> 주변 넓은 범위에 다섯 발이 떨어집니다.</p></div>
+<div class="fig" style="width:518px"><img data-src="media/m34.gif" alt="눈사태가 구역을 쓸고 지나가는 장면" style="width:512px;height:288px;object-fit:cover"><p class="cap"><b>500개 · 눈사태</b> 눈이 구역을 가로질러 밀려옵니다.</p></div>
+<div class="fig" style="width:518px"><img data-src="media/m36.gif" alt="동작그만으로 동료들이 얼어붙은 장면" style="width:512px;height:288px;object-fit:cover"><p class="cap"><b>1,000개 · 동작그만</b> 후원받은 사람을 뺀 전원이 얼음에 갇힙니다.</p></div>
+</div>
+<p class="lead tail">동작그만에 걸린 사람은 다른 사람이 다가와 닿으면 풀립니다. 얼어 있는 동안 추위는 오르지 않습니다.</p>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">24</p>
+</section>
+
+<section id="boss" class="light" data-transition="fade">
+<p class="eyebrow">04 · 별풍선 후원 효과</p>
+<h2>보스 — 별풍선 666개</h2>
+<div class="row three">
+<div class="fig" style="width:518px"><img data-src="media/m42.gif" alt="거대 눈사람 보스" style="width:512px;height:288px;object-fit:cover"><p class="cap"><b>거대 눈사람</b> 제자리에서 발치에 눈을 계속 쌓습니다.</p></div>
+<div class="fig" style="width:518px"><img data-src="media/m43.gif" alt="눈 예티 보스" style="width:512px;height:288px;object-fit:cover"><p class="cap"><b>눈 예티</b> 구역을 돌아다니며 눈메테오를 던집니다.</p></div>
+<div class="fig" style="width:518px"><img data-src="media/m44.gif" alt="설녀 보스" style="width:512px;height:288px;object-fit:cover"><p class="cap"><b>설녀</b> 블리자드를 일으킨 뒤 가까운 곳으로 순간이동합니다.</p></div>
+</div>
+<p class="lead tail">세 보스가 무작위 순서로 나옵니다. 보스 둘레의 눈을 치우거나 도구로 직접 때리면 체력이 줄고, 180초 안에 쓰러뜨리지 못하면 폭발해 주변이 눈에 덮입니다.</p>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">25</p>
+</section>
+
+<section id="defer" class="light" data-transition="fade">
+<p class="eyebrow">04 · 별풍선 후원 효과</p>
+<h2>휴식처 안에서는 예약 발동</h2>
+<div class="row">
+<div class="fig" style="width:1030px"><img data-src="media/v2_defer.gif" alt="휴식처 안에서 받은 눈폭탄이 밖으로 나가자 발동하는 장면" style="width:1024px;height:576px;object-fit:cover"><p class="cap">휴식처 안: 예약 알림 → 밖으로 나가면 눈폭탄 발동</p></div>
+<div class="col" style="width:560px">
+<p class="lead">휴식처 안에 있을 때 들어온 후원 효과는 바로 터지지 않고 예약됩니다.</p>
+<p class="lead">휴식처 밖으로 나가는 순간 발동합니다. 지원 효과와 방해 효과, 보스 모두 같습니다.</p>
+<p class="lead">예약되면 채팅과 화면 아래에 안내가 나옵니다.</p>
+</div>
+</div>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">26</p>
+</section>
+
+<section id="rank" class="light" data-transition="fade">
+<p class="eyebrow">05 · 계급 · 칭호 · 작전 완료</p>
+<h2>계급 — 후원 순위</h2>
+<div class="row">
+<div class="col" style="width:1000px">
+<div class="row" style="gap:32px">
+<div class="fig" style="width:484px"><img data-src="media/v2_promote.gif" alt="결산 때 병장으로 진급 알림이 뜨는 장면" style="width:478px;height:269px;object-fit:cover"><p class="cap">결산 때 순위가 오르면 진급 알림</p></div>
+<div class="fig" style="width:484px"><img data-src="media/v2_demote.gif" alt="결산 때 이병으로 강등 알림이 뜨는 장면" style="width:478px;height:269px;object-fit:cover"><p class="cap">순위가 밀리면 강등 알림</p></div>
+</div>
+<p class="cap" style="margin-top:24px">계급은 채팅·머리 위 이름표·접속자 목록·상황판에 표시됩니다. 도구는 계급과 상관없이 얻고 강화합니다.</p>
+</div>
+<div class="col" style="width:608px">
+<p class="lead">받은 별풍선 누적 개수로 순위를 매겨 계급을 정합니다.</p>
+<table class="mini">
+<tr><th>계급</th><th>인원</th></tr>
+<tr><td>병장</td><td>상위 2명</td></tr>
+<tr><td>상병</td><td>그다음 2명</td></tr>
+<tr><td>일병</td><td>나머지</td></tr>
+<tr><td>이병</td><td>최하위 1명</td></tr>
+</table>
+<p class="cap">30분마다 결산합니다. 처음에는 모두 이병으로 시작합니다.</p>
+</div>
+</div>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">27</p>
+</section>
+
+<section id="title" class="light" data-transition="fade">
+<p class="eyebrow">05 · 계급 · 칭호 · 작전 완료</p>
+<h2>칭호와 이름표</h2>
+<div class="row">
+<div class="col" style="width:1030px">
+<div class="fig" style="width:806px"><img data-src="media/m48.jpg" alt="머리 위 이름표에 계급과 칭호가 표시된 병사들" style="width:800px;height:275px;object-fit:cover"><p class="cap">머리 위 이름표: [계급] [칭호] 닉네임</p></div>
+<div class="row" style="gap:32px;margin-top:24px">
+<div class="fig" style="width:436px"><img data-src="media/m50.jpg" alt="채팅창에 계급과 칭호가 붙은 모습" style="width:430px;height:242px;object-fit:cover"><p class="cap">채팅창</p></div>
+<div class="fig" style="width:436px"><img data-src="media/m49.jpg" alt="Tab 접속자 목록" style="width:430px;height:242px;object-fit:cover"><p class="cap">Tab 접속자 목록</p></div>
+</div>
+</div>
+<div class="col" style="width:578px">
+<p class="lead">칭호는 운영진이 부여합니다. 닉네임 앞에 색이 들어간 [칭호]가 붙습니다.</p>
+<p class="lead">채팅, 머리 위 이름표, 접속자 목록에 모두 표시됩니다.</p>
+<p class="lead">한 가지 색, 그라데이션, 무지개 색으로 넣을 수 있습니다.</p>
+</div>
+</div>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">28</p>
+</section>
+
+<section id="clear" class="dark" data-transition="fade">
+<p class="eyebrow">05 · 계급 · 칭호 · 작전 완료</p>
+<h2>작전 완료</h2>
+<div class="row">
+<div class="fig" style="width:1110px"><video data-src="media/v2_clear.mp4" poster="media/v2_clear_still.jpg" muted loop playsinline preload="none" aria-label="마지막 구역인 본청을 확보하고 제설작전 완료 연출이 나오는 영상" style="width:1104px;height:621px;object-fit:cover"></video><p class="cap">영상 · 본청 확보 → 제설작전 완료(약 20초)</p></div>
+<div class="col" style="width:480px">
+<p class="lead">마지막 구역인 본청까지 확보하면 작전이 끝납니다.</p>
+<p class="lead">화면 가운데 금색 “제설작전 완료!” 알림이 뜨고 축포가 터집니다.</p>
+<p class="lead">상황판도 완료 화면으로 바뀌어, 작전이 끝났음을 계속 보여 줍니다.</p>
+</div>
+</div>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">29</p>
+</section>
+
+<section id="reward" class="light" data-transition="fade">
+<p class="eyebrow">05 · 계급 · 칭호 · 작전 완료</p>
+<h2>포상휴가증과 완료 화면</h2>
+<div class="row two">
+<div class="fig" style="width:798px"><img data-src="media/m59.jpg" alt="손에 든 포상휴가증" style="width:792px;height:446px;object-fit:cover"><p class="cap"><b>포상휴가증</b> 작전이 끝나면 참가자 전원에게 닉네임이 적힌 포상휴가증이 지급됩니다.</p></div>
+<div class="fig" style="width:798px"><img data-src="media/m53.jpg" alt="작전 완료 뒤의 상황판" style="width:792px;height:446px;object-fit:cover"><p class="cap"><b>완료 화면</b> 상황판이 “제설작전 완료! · 6/6 확보”로 바뀝니다.</p></div>
+</div>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">30</p>
+</section>
+
+<section id="check" class="light" data-transition="fade">
+<p class="eyebrow">마무리</p>
+<h2>참여 전 확인 사항</h2>
+<table class="agenda">
+<tr><th style="width:360px">항목</th><th>내용</th></tr>
+<tr><td class="at">설치</td><td>방송 전에 설치기를 실행해 두고, 일반 마인크래프트 런처의 ‘제설작전’ 프로필로 접속되는지 확인해 주십시오.</td></tr>
+<tr><td class="at">전입 정보</td><td>SOOP 아이디를 정확히 적어야 별풍선 효과가 본인에게 연결됩니다.</td></tr>
+<tr><td class="at">건물과 휴식처</td><td>건물·휴식처·장식은 부술 수 없습니다. 운영진이 따로 놓아 둔 이벤트 상자는 열어 볼 수 있습니다.</td></tr>
+<tr><td class="at">플레이어 사이</td><td>좌클릭 공격은 되지 않고, 눈덩이만 던질 수 있습니다.</td></tr>
+<tr><td class="at">휴식처</td><td>추위가 높아지면 Shift + F로 휴식처에 다녀오십시오. 휴식처 안에서 받은 후원 효과는 나갈 때 발동합니다.</td></tr>
+</table>
+<p class="fl">깡총총의 제설작전 · 서버 설명회</p>
+<p class="fr">31</p>
+</section>
+
+<section id="end" class="amber" data-transition="fade">
+<p class="eyebrow">깡총총의 제설작전</p>
+<h1 class="endh">충성!<br>작전 구역에서 뵙겠습니다.</h1>
+<p class="lead endl">궁금하신 점은 지금 말씀해 주십시오.</p>
+</section>
+
+</div>
+<div id="hud"></div><div id="help">→ / 스페이스: 다음 · ← : 이전 · F: 전체 화면</div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')];let i=0;
+const stage=document.getElementById('stage'),hud=document.getElementById('hud'),help=document.getElementById('help');
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+k+')';stage.style.transformOrigin='50% 50%';stage.style.left='50%';stage.style.top='50%'}
+function load(n){if(n<0||n>=S.length)return;S[n].querySelectorAll('[data-src]').forEach(e=>{if(e.tagName==='VIDEO'){if(!e.src)e.src=e.dataset.src}else if(!e.getAttribute('src'))e.src=e.dataset.src})}
+let t;function flash(){hud.textContent=(i+1)+' / '+S.length;hud.classList.add('show');help.classList.add('show');clearTimeout(t);t=setTimeout(()=>{hud.classList.remove('show');help.classList.remove('show')},1800)}
+function go(n){n=Math.max(0,Math.min(S.length-1,n));S[i].classList.remove('on');S[i].querySelectorAll('video').forEach(v=>v.pause());i=n;S[i].classList.add('on');[i,i+1,i+2,i-1].forEach(load);S[i].querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play().catch(()=>{})});history.replaceState(null,'','#'+(i+1));flash()}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}});
+addEventListener('click',e=>{go(e.clientX>innerWidth/3?i+1:i-1)});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)go(d<0?i+1:i-1);tx=null});
+addEventListener('resize',fit);fit();
+const h=parseInt(location.hash.slice(1));S[0].classList.add('on');go(isNaN(h)?0:h-1);
+</script></body></html>
