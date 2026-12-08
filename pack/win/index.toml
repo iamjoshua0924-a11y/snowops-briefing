@@ -1,0 +1,242 @@
+hash-format = "sha256"
+
+[[files]]
+file = "mods/ImmediatelyFast-Fabric-1.17.1+26.3.pw.toml"
+hash = "427b0321b742bea8d45399d7cfe47a3186accf593c9fa59646503d386e0d5ea4"
+metafile = true
+
+[[files]]
+file = "mods/PlayerAnimationLibMerged-1.2.10+mc.26.3.pw.toml"
+hash = "dc65f993af463ebd816c9a2e5447c693ac6061dbbf5d239b60a38f39afb1383b"
+metafile = true
+
+[[files]]
+file = "mods/PresenceFootsteps-1.14.2+26.3.pw.toml"
+hash = "101fc4caf93a78aeb0eed546a14ec56a19947358e9f8d5defe223b99bd0390f6"
+metafile = true
+
+[[files]]
+file = "mods/chat_heads-1.3.3-fabric-26.3.pw.toml"
+hash = "c4875c2b9a86423cb80b5cbf8ca2f682b9135e69cdb049a4e63a8b50eb454fbc"
+metafile = true
+
+[[files]]
+file = "mods/cloth-config-fabric-26.3.161.pw.toml"
+hash = "c13d030bbfe0b73783ed24ea6ac88c7e12c3aa762c04b1d8a95a4f4a57f65361"
+metafile = true
+
+[[files]]
+file = "mods/emotecraft-for-MC26.3-3.5.0-b.build.179.pw.toml"
+hash = "383b095c5fd9cf43fd3196af967c36afa304efcb5d5b7a7afb8f3c58fedd6dd5"
+metafile = true
+
+[[files]]
+file = "mods/entityculling-fabric-1.12.2-mc26.3.pw.toml"
+hash = "32e5b79cde38be350de187e95f673e1480a85118ca5625146521332fa37989d1"
+metafile = true
+
+[[files]]
+file = "mods/fabric-api-0.168.0+26.3.pw.toml"
+hash = "86ab12b19cd0044ff894097daa53e9ac4bbf78e5322a39b5540eae726d133ce2"
+metafile = true
+
+[[files]]
+file = "mods/ferritecore-9.0.0-fabric.pw.toml"
+hash = "85bcaa74b50444e008447faa7020d75c13caaea00d4e8c8ed22fd4c1ac6200fc"
+metafile = true
+
+[[files]]
+file = "mods/iris-fabric-1.11.7+mc26.3.pw.toml"
+hash = "335605823c7858ab71ac52c4ecc9ec98f96dd8f1daf92edf327a33e560b6c419"
+metafile = true
+
+[[files]]
+file = "mods/lithium-fabric-0.26.4+mc26.3.pw.toml"
+hash = "ce685caffa618f77db390e078a45061f5f9af14f5e39b73f07eee5ea590ad09d"
+metafile = true
+
+[[files]]
+file = "mods/modmenu-21.0.2.pw.toml"
+hash = "94211f4a9f6191b8db1b829f412ebd60e7e272f2bbe2d11b24edfb82e13a1dd0"
+metafile = true
+
+[[files]]
+file = "mods/notenoughanimations-fabric-1.12.7-mc26.3.pw.toml"
+hash = "d3d04d91976269bf1aac6bcb0c3d2bd82c7764308c5696440333864a46473175"
+metafile = true
+
+[[files]]
+file = "mods/particlerain-4.0.4+26.3-fabric.pw.toml"
+hash = "8b2a178b4695be64786f34313a6dfa5892325738627ef9b2cb26d598211d245a"
+metafile = true
+
+[[files]]
+file = "mods/placeholder-api-3.2.0+26.3.pw.toml"
+hash = "0ea1bdd8f288907fa275ffee3edffd6ca68b7df23cdff870be3cb4575f536a36"
+metafile = true
+
+[[files]]
+file = "mods/skinlayers3d-fabric-1.11.4-mc26.3.pw.toml"
+hash = "8acbf30682f3b68160c54f4c8831f05b4ce8bf916c00c5a0364100a0ba2fa713"
+metafile = true
+
+[[files]]
+file = "mods/sodium-fabric-0.9.2+mc26.3.pw.toml"
+hash = "95afcd13ce17f58d027ce86d54fbfb094669d7c6d2387777c4432dae0bf88bc8"
+metafile = true
+
+[[files]]
+file = "mods/sound-physics-remastered-fabric-1.5.4+26.3.pw.toml"
+hash = "5d807efd3e7216f427b03937d426524afc1081f06d9075907e69e8599da7e0c6"
+metafile = true
+
+[[files]]
+file = "mods/visuality-0.7.15+26.3.pw.toml"
+hash = "a32e10d84b34f736153c1c7da980078ed1e08bb3b03617567f6532e7b64d79ae"
+metafile = true
+
+[[files]]
+file = "mods/voicechat-fabric-2.6.27+26.3.pw.toml"
+hash = "4d5ef09b86cc99fd604f2c9a37072742940e5a9f29ffba3b9eb572957cdcc1b5"
+metafile = true
+
+[[files]]
+file = "mods/watermedia-3.0.4.pw.toml"
+hash = "0c24e9c0a03bb24722ac42c543fb594841cddb5846ea6310115b6fb7170ac8ac"
+metafile = true
+
+[[files]]
+file = "shaderpacks/BSL_v10.1.8.pw.toml"
+hash = "0daa66de35c087863786507fd5fa6813471419209066f62ecd273960e280b8f0"
+metafile = true
+
+[[files]]
+file = "shaderpacks/ComplementaryReimagined_r5.10.pw.toml"
+hash = "1a2ab0ed628d54743c3227fa29c7b49190e7ce7add4132b9b86c372dba72e58b"
+metafile = true
+
+[[files]]
+file = "shaderpacks/MakeUp-UltraFast-9.6b.pw.toml"
+hash = "ad3cbcadac1866909973247d3a8e53563f1289ef946e2227f8cc301864bcc9f8"
+metafile = true
+
+[[files]]
+file = "shaderpacks/photon_v1.4.pw.toml"
+hash = "1a021a6b320878bcf2d57e87ebc219bfa8fbe518b0c826d0499db4c650d7f883"
+metafile = true
+
+[[files]]
+file = "mods/watermedia_binaries-3.0.4.jar"
+hash = "6d1cd8a85fc6e1038756a6af48d90a5186683f05d770fab6ba9ce102f9b69552"
+
+[[files]]
+file = "emotes/backflip.json"
+hash = "d1ac7d31893d3b4bc01e5f3a2c11ed6fc3d36a75e3ad170e78f237c5e7a936a1"
+
+[[files]]
+file = "emotes/backflip.png"
+hash = "4d509e1c73c67dce7b6c0cd13f4114665e1eea3898e0e22709b045e77c75dc23"
+
+[[files]]
+file = "emotes/clap.json"
+hash = "127b4d80185a60b83f51b4f19b5d4e884652ee36bf4a819d6ef993f0751a4dd4"
+
+[[files]]
+file = "emotes/clap.png"
+hash = "fc51719173353f6cb3f2c3002e421e48d6e4dc3dc0612bcd48e3e6a53ac985f5"
+
+[[files]]
+file = "emotes/club_penguin_dance.json"
+hash = "125c265a379a6da0bc678a2f5840bba94b951eb725820673d49ce9dab991e3d9"
+
+[[files]]
+file = "emotes/club_penguin_dance.png"
+hash = "6db39149d0cc1d70a0d2f3938fe463f5350cc33129690d32fdff8fe166e5d468"
+
+[[files]]
+file = "emotes/crying.json"
+hash = "8bf9168a513896fa36c8949844c88b7703ccb00eb6d965c79e9c3300086f88fa"
+
+[[files]]
+file = "emotes/crying.png"
+hash = "1465f20dd8dee42b75f83d269888d61279db4ba7a6a1e6996f230dc373c47175"
+
+[[files]]
+file = "emotes/here.json"
+hash = "4c71ff920a6c78f293f5ab2dd6f7496d9fb77888f7a1889d7d9178ecbc7ebbf3"
+
+[[files]]
+file = "emotes/here.png"
+hash = "c5ed90f9cb2a1c744ce3f126c0fa95af881833d592061afb79288406f48b93ad"
+
+[[files]]
+file = "emotes/kazotsky_kick.json"
+hash = "73781ef25a6f1b710d3d3b5ceca9fc41096d49ec8f2f28ec7c07eb7adf73f6ef"
+
+[[files]]
+file = "emotes/kazotsky_kick.png"
+hash = "5597d8b234814173e70a3a00abf5940e3acb03ba7e22258f39f3c32d5edd30e9"
+
+[[files]]
+file = "emotes/palm.json"
+hash = "48c1d634640ef99f9f45c5973c5ae170f99c8f5c407533575fc53459d3feb1ed"
+
+[[files]]
+file = "emotes/palm.png"
+hash = "bfc4a5b7dc92a2f459b111959709fae8732c2303f1a0749db08b14ed42981b21"
+
+[[files]]
+file = "emotes/point.json"
+hash = "fddbb81d3756023d2d4beb706b5b5ee66e292556275dc7791f9a754033359c06"
+
+[[files]]
+file = "emotes/point.png"
+hash = "9e797c4390822c774c119e10ee534e0018316c01c52c892ce5a9c6ea5a3d683f"
+
+[[files]]
+file = "emotes/roblox_potion_dance.json"
+hash = "ae990a0f6844d25342a1eacce63bd4de6425f5691b7e207ec5750535a8833301"
+
+[[files]]
+file = "emotes/roblox_potion_dance.png"
+hash = "a2de227246217bd2ffbd1e49e4f44c57599ece83a749464623e44d3a2d477afe"
+
+[[files]]
+file = "emotes/snowops_attention.json"
+hash = "c721543443169a174b2b8f61e016358aca32c8bbbca7ff8cf0bc4217b1507240"
+
+[[files]]
+file = "emotes/snowops_parade_rest.json"
+hash = "8f5cf1011bb3cfeb559308e096e02d45883617eed4e6272d0fbed13c56421173"
+
+[[files]]
+file = "emotes/snowops_pushup_hold.json"
+hash = "0c9fa5b289a08ca54d40f58fb4f56ec2aec97d2c32def84c491318dea9539dc4"
+
+[[files]]
+file = "emotes/snowops_salute.json"
+hash = "269814ae63b6b6a75db64c68cb0f120b5ddca0ed02c2d458868df57339051964"
+
+[[files]]
+file = "emotes/twerk.json"
+hash = "90320236961e7b887385839bb155f0f381317c4b3a123b15e01a3daa35f73f4c"
+
+[[files]]
+file = "emotes/twerk.png"
+hash = "d2a5fc9ada451b2d33f45f7995a497b14bd52f88b9b9b464f4b76446f7b37a9e"
+
+[[files]]
+file = "emotes/waving.json"
+hash = "369fde95ab8a0b1a90c505442313b160fa6e00dbab8132a144751de8a6e97eba"
+
+[[files]]
+file = "emotes/waving.png"
+hash = "4b250950aec66b0128dc674632cd5bc63d099866b3f857ec8e5bf3552e4a79e5"
+
+[[files]]
+file = "mods/snowops-karaoke-0.1.0.jar"
+hash = "aaadeed23b689bf117a3361eff31f8f95e65f28d8add8ccdf45a8668ce9e36b4"
+
+[[files]]
+file = "resourcepacks/SnowOpsPack.zip"
+hash = "a86e1ff2686dac1cd3f114692c8b8180576a22ff45f18cbeaca14f4aed0d01d7"
