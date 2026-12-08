@@ -1,12 +1,12 @@
 name = "깡총총의 제설작전"
 author = "깡총총"
-version = "0.4.0"
+version = "0.4.1"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "3d9bd0c9fb049b35668e09abe859c138249938c9fd64f9923845a039c4004db3"
+hash = "050a39144e1a66ec8fb013022838cd67b3a385134bfbed9f598efb10a14fe9bb"
 
 [versions]
 minecraft = "26.3"
