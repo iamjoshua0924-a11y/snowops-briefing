@@ -246,5 +246,5 @@ file = "mods/snowops-cut-0.1.3-rc5.jar"
 hash = "a5f156fe1b9038b480c40a1615c68da481446ee03af3080587780ec1be61dc4f"
 
 [[files]]
-file = "mods/snowops-broom-0.1.1.jar"
-hash = "a14d700cce60ede43cabf141369fe486d2534829dc580579d36c0c0e7da430cb"
+file = "mods/snowops-broom-0.1.3.jar"
+hash = "b7c02db6be65ec08e303bb4b80ce88c2131bc2979d35d3256f045979e14fc4a6"
